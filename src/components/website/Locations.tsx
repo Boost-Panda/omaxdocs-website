@@ -1,120 +1,16 @@
-import { memo } from 'react';
+import { OfficeList } from '@/components/site/home/Offices';
+import s from '@/components/site/site.module.css';
+import { SectionLabel } from '@/components/site/ui';
 
-import { Card, CardHeader, CardTitle, CardFooter, CardContent } from '@/components/ui/card';
-import { buttonVariants } from '@/components/ui/button';
-import Link from 'next/link';
-
-import { locations } from '@/lib/locations';
-import { companyInfo } from '@/lib/companyInfo';
-import { formatPhoneNumber } from '@/lib/utils';
-
-const Locations = memo(() => {
+/** The offices as a block inside a page's content. The homepage and service pages use the full-width `Offices` section. */
+export default function Locations() {
   return (
-    <div>
-      <h2 className="text-4xl font-bold text-center mb-12">Accessible Care at Three Convenient Locations</h2>
-
-      <div className="flex flex-wrap justify-center">
-        {locations.map((location) => (
-          <div key={location.name} className="w-full md:w-1/2 lg:w-1/3 p-2">
-            <Card>
-              <CardHeader className="p-0">
-                <CardTitle>
-                  <div className="text-xl font-bold p-6 pb-2">{location.name}</div>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="pb-6 min-h-[4.5em] text-sm">
-                  {location.street}, {location.city}, {location.state} {location.zip}
-                </p>
-                <table className="w-full mb-6 md:text-sm xl:text-base">
-                  <tbody>
-                    <tr>
-                      <td className="py-1 font-bold">Phone:</td>
-                      <td className="py-1">
-                        <a href={`tel:${location.phone}`} className="text-blue-700">
-                          {formatPhoneNumber(location.phone)}
-                        </a>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-bold">Email:</td>
-                      <td className="py-1">
-                        <a href={`mailto:${location.email}`} className="text-blue-700">
-                          {location.email}
-                        </a>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-bold">Map:</td>
-                      <td className="py-1">
-                        <a href={location.mapLink} target="_blank" rel="noopener noreferrer" className="text-blue-700">
-                          View on Google Maps
-                        </a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-                <table className="w-full">
-                  <tbody>
-                    <tr>
-                      <td className="py-1 font-bold">Monday:</td>
-                      <td className="py-1">{location.hours?.monday}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-bold">Tuesday:</td>
-                      <td className="py-1">{location.hours?.tuesday}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-bold">Wednesday:</td>
-                      <td className="py-1">{location.hours?.wednesday}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-bold">Thursday:</td>
-                      <td className="py-1">{location.hours?.thursday}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-bold">Friday:</td>
-                      <td className="py-1">{location.hours?.friday}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-bold">Saturday:</td>
-                      <td className="py-1">{location.hours?.saturday}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-bold">Sunday:</td>
-                      <td className="py-1">{location.hours?.sunday}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </CardContent>
-              <CardFooter>
-                <div className="w-full flex flex-row lg:flex-col xl:flex-row gap-4">
-                  <Link
-                    className={buttonVariants({
-                      variant: 'secondary',
-                      className: 'w-1/3 md:w-full xl:w-1/2 !font-bold',
-                    })}
-                    href={`tel:${location.phone}`}
-                  >
-                    Call Us
-                  </Link>
-                  <Link
-                    className={buttonVariants({ className: 'w-2/3 md:w-full xl:w-1/2 !font-bold' })}
-                    href={companyInfo.requestAppointmentForm}
-                    target="_blank"
-                  >
-                    Request Appointment
-                  </Link>
-                </div>
-              </CardFooter>
-            </Card>
-          </div>
-        ))}
-      </div>
-    </div>
+    <section aria-labelledby="locations-title" className={s.root}>
+      <SectionLabel q="M">Map of offices</SectionLabel>
+      <h2 id="locations-title" className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] lg:text-[40px]">
+        Three offices across the quad-state area.
+      </h2>
+      <OfficeList className="mt-8" />
+    </section>
   );
-});
-
-Locations.displayName = 'Locations';
-
-export default Locations;
+}

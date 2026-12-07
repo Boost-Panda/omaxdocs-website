@@ -38,7 +38,7 @@ export const navLinks: NavLink[] = [
         href: '/services/sedation-dentistry',
       },
       {
-        name: 'Leisons & Cancer of the Mouth',
+        name: 'Lesions & Cancer of the Mouth',
         children: [
           {
             name: 'Oral Pathology',
@@ -120,7 +120,7 @@ export const navLinks: NavLink[] = [
             href: '/services/full-mouth-reconstruction',
           },
           {
-            name: 'Single Implants',
+            name: 'Single Dental Implants',
             href: '/services/single-implants',
           },
           {

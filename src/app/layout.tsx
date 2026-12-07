@@ -1,5 +1,7 @@
+import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import { mono, sans } from '@/components/site/fonts';
 import SiteNoticeDialog from '@/components/website/SiteNoticeDialog';
 
 const geistSans = localFont({
@@ -13,6 +15,13 @@ const geistMono = localFont({
   weight: '100 900',
 });
 
+const siteName = 'Associated Oral & Maxillofacial Surgeons';
+
+export const metadata: Metadata = {
+  title: { default: siteName, template: `%s | ${siteName}` },
+  description: 'Excellence in Oral & Maxillofacial Surgery',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -20,11 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <title>Associated Oral & Maxillofacial Surgeons</title>
-        <meta name="description" content="Excellence in Oral & Maxillofacial Surgery" />
-      </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${sans.variable} ${mono.variable} antialiased`}>
         {children}
         <SiteNoticeDialog />
       </body>

@@ -14,6 +14,21 @@ body {
 
 @layer base {
   :root {
+    /* AOMS site palette: maroon and teal on a pale paper ground. */
+    --ink: #0a2e36;
+    --ink-soft: #3d5d65;
+    --deep: #0d4450;
+    --deeper: #08323b;
+    --teal: #2a9db5;
+    --teal-strong: #1d7f95;
+    --teal-light: #7fd0e0;
+    --ice: #e3f2f5;
+    --glass: #cfe7ec;
+    --paper: #f5fafb;
+    --maroon: #6b0f12;
+    --berry: #8a1c3c;
+    --line: rgba(42, 157, 181, 0.45);
+
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
@@ -74,38 +89,5 @@ body {
   }
   body {
     @apply bg-background text-foreground;
-  }
-}
-
-.markdown {
-  h1 {
-    @apply text-4xl font-bold;
-  }
-  h2 {
-    @apply text-2xl font-bold;
-  }
-  h3 {
-    @apply text-xl font-bold;
-  }
-  p {
-    @apply text-base;
-  }
-  ul {
-    @apply list-disc ml-4;
-  }
-  ol {
-    @apply list-decimal ml-4;
-  }
-  li {
-    @apply text-base;
-  }
-  img {
-    @apply w-full;
-  }
-
-  @media (min-width: 768px) {
-    img {
-      @apply w-1/2;
-    }
   }
 }
