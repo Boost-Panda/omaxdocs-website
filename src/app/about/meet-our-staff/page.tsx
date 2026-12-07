@@ -1,46 +1,64 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 
+import { PageHeader } from '@/components/site/PageHeader';
+import s from '@/components/site/site.module.css';
+import { wrap } from '@/components/site/ui';
 import Layout from '@/components/website/Layout';
 import Locations from '@/components/website/Locations';
-
-import { CardHeader, CardTitle, Card } from '@/components/ui/card';
-import { CardImage } from '@/components/ui/card';
-
 import { staff } from '@/lib/staff';
+import { cn } from '@/lib/utils';
+
+export const metadata: Metadata = {
+  title: 'Meet our staff',
+  description: 'The surgeons and staff of Associated Oral & Maxillofacial Surgeons, across our three offices.',
+};
 
 const MeetOurStaff = () => {
   return (
     <Layout>
-      <div className="container mx-auto px-8 py-16 space-y-8">
-        <h1 className="text-3xl font-bold">Meet Our Staff</h1>
-        <div className="flex flex-wrap w-full">
-          {staff.staff.map((staffMember) => (
-            <div key={staffMember.name} className="w-full md:w-1/2 lg:w-1/3 p-6">
-              <Card>
-                <CardImage src={staffMember.image} alt={staffMember.name} width={400} height={500} />
-                <CardHeader>
-                  <CardTitle className="flex flex-col gap-2">
-                    <span className="text-xl font-bold">{staffMember.name}</span>
-                    <span className="text-sm text-gray-500">{staffMember.title}</span>
-                  </CardTitle>
-                </CardHeader>
-              </Card>
-            </div>
-          ))}
-        </div>
+      <main>
+        <PageHeader q="A" label="Our team" title="Meet our staff" actions />
 
-        <p>{staff.description}</p>
+        <section aria-label="Staff" className={cn(wrap, 'pt-12 lg:pt-16')}>
+          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            {staff.staff.map((member) => (
+              <li key={member.name}>
+                <span className="relative block aspect-[4/5] overflow-hidden rounded-[8px] bg-[var(--glass)]">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    className="object-cover object-top"
+                  />
+                </span>
+                <span className="mt-4 block text-[18px] font-semibold leading-tight lg:text-[20px]">{member.name}</span>
+                <span className={cn(s.mono, 'mt-1 block text-[12px] text-[var(--teal-strong)]')}>{member.title}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-12 max-w-[720px] text-[18px] leading-[1.75] text-[var(--ink-soft)]">{staff.description}</p>
+        </section>
 
-        <div className="flex flex-wrap">
+        <section aria-label="Staff photos" className={cn(wrap, 'grid gap-4 py-12 sm:grid-cols-2 lg:gap-6 lg:py-16')}>
           {staff.photos.map((photo) => (
-            <div key={photo} className="w-full md:w-1/2 p-2">
-              <Image src={photo} alt="Staff Photo" width={800} height={500} className="rounded-md" />
-            </div>
+            <Image
+              key={photo}
+              src={photo}
+              alt="AOMS staff at work"
+              width={800}
+              height={500}
+              sizes="(min-width: 1440px) 660px, (min-width: 640px) 50vw, 100vw"
+              className="h-auto w-full rounded-[10px]"
+            />
           ))}
-        </div>
+        </section>
 
-        <Locations />
-      </div>
+        <div className={cn(wrap, 'pb-16 lg:pb-24')}>
+          <Locations />
+        </div>
+      </main>
     </Layout>
   );
 };

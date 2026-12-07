@@ -1,13 +1,15 @@
-import Layout from '@/components/website/Layout';
-import Locations from '@/components/website/Locations';
+import type { Metadata } from 'next';
+import PageShell from '@/components/site/PageShell';
+
+export const metadata: Metadata = {
+  title: "What To Expect During Your First Visit",
+  description: "What happens at a first consultation, what to bring to your appointment, and how X-rays and 3D scans are used.",
+};
 
 export default function MdxLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Layout>
-      <div className="max-w-4xl mx-auto px-8 py-10 space-y-4 markdown">{children}</div>
-      <div className="container mx-auto px-4 py-10 space-y-4">
-        <Locations />
-      </div>
-    </Layout>
+    <PageShell mdx q="A" label="Your first visit" title="What To Expect During Your First Visit">
+      {children}
+    </PageShell>
   );
 }

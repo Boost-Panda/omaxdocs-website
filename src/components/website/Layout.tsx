@@ -1,18 +1,14 @@
-import { Suspense } from 'react';
-
-import { Footer } from '@/components/website/DynamicImports';
-import Navbar from '@/components/website/Navbar';
-
-const LoadingFallback = () => <div className="loading-skeleton">Loading...</div>;
+import { Footer } from '@/components/site/Footer';
+import Header from '@/components/site/Header';
+import s from '@/components/site/site.module.css';
+import { cn } from '@/lib/utils';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div>
-      <Navbar />
+    <div className={cn(s.root, 'min-h-screen overflow-x-clip')}>
+      <Header />
       {children}
-      <Suspense fallback={<LoadingFallback />}>
-        <Footer />
-      </Suspense>
+      <Footer />
     </div>
   );
 };
