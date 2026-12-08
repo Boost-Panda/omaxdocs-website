@@ -46,7 +46,7 @@ export function HelpAside({ billing }: { billing?: boolean }) {
           {locations.map((l) => (
             <li key={l.name} className="flex items-baseline justify-between gap-4 py-3">
               <span className="text-[16px]">{l.name}</span>
-              <a href={`tel:${l.phone}`} className="text-[16px] font-semibold underline-offset-4 hover:text-[var(--maroon)] hover:underline">
+              <a href={`tel:${l.phone}`} className="inline-block py-1.5 text-[16px] font-semibold underline-offset-4 hover:text-[var(--maroon)] hover:underline">
                 {formatPhoneNumber(l.phone)}
               </a>
             </li>

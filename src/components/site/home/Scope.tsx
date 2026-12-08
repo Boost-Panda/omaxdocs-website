@@ -148,7 +148,7 @@ function MobileDial({ focus, onPick }: { focus: QuadKey; onPick: (q: QuadKey) =>
   const info = QUADS[focus];
   return (
     <div className="px-4 pb-4 lg:hidden">
-      <div className="relative mx-auto aspect-square w-full max-w-[420px]">
+      <div className="relative mx-auto aspect-square w-full max-w-[420px] [container-type:inline-size]">
         <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute inset-0 h-full w-full">
           <clipPath id="dial-clip">
             <circle cx="100" cy="100" r="84" />
@@ -188,21 +188,23 @@ function MobileDial({ focus, onPick }: { focus: QuadKey; onPick: (q: QuadKey) =>
                 aria-controls="dial-panel"
                 onClick={() => onPick(q)}
                 className={cn(
-                  'flex flex-col justify-center gap-1 p-3',
-                  isLeft(q) ? 'items-end pr-6 text-right' : 'items-start pl-6 text-left',
-                  isTop(q) ? 'pt-10' : 'pb-10',
+                  // The label sits on the side nearest the centre, where the circle is widest,
+                  // so it can never meet the ring. Sizes follow the circle's width.
+                  'flex justify-center gap-[1.5cqw] p-3',
+                  isTop(q) ? 'flex-col pt-[8cqw]' : 'flex-col-reverse pb-[8cqw]',
+                  isLeft(q) ? 'items-end pr-[5cqw] text-right' : 'items-start pl-[5cqw] text-left',
                 )}
               >
                 <span
                   className={cn(
-                    'text-[64px] font-extrabold leading-none transition-colors',
+                    'text-[clamp(40px,15cqw,64px)] font-extrabold leading-none transition-colors',
                     on ? 'text-white' : 'text-[var(--maroon)]',
                   )}
                 >
                   {q}
                 </span>
                 <span
-                  className={cn(s.mono, 'text-[11px] leading-tight', on ? 'text-[var(--teal-light)]' : 'text-[var(--teal-strong)]')}
+                  className={cn(s.mono, 'text-[clamp(9px,2.8cqw,11px)] leading-tight', on ? 'text-[var(--teal-light)]' : 'text-[var(--teal-strong)]')}
                 >
                   {QUADS[q].title}
                 </span>

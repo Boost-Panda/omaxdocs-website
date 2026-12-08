@@ -44,7 +44,7 @@ export function PageHeader({ q, label, title, subtitle, intro, actions, children
             <Link href={companyInfo.mainCTA.href} className={btnPrimary}>
               {companyInfo.mainCTA.name}
             </Link>
-            <a href={`tel:${office.phone}`} className={cn(s.mono, 'text-[13px] underline underline-offset-4')}>
+            <a href={`tel:${office.phone}`} className={cn(s.mono, 'inline-block py-2.5 text-[13px] underline underline-offset-4')}>
               Call {office.city} {formatPhoneNumber(office.phone)}
             </a>
           </div>

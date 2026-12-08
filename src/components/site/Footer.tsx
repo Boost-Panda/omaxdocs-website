@@ -37,14 +37,14 @@ export function Footer() {
           <div>
             <Image src="/logos/logo-white.png" alt="" width={96} height={91} className="h-24 w-auto" />
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-white/70">{companyInfo.name}</p>
-            <p className="mt-4 flex gap-4 text-[14px] font-semibold text-[var(--teal-light)]">
+            <p className="mt-2 flex gap-4 text-[14px] font-semibold text-[var(--teal-light)]">
               {companyInfo.social.facebook && (
-                <a href={companyInfo.social.facebook} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                <a href={companyInfo.social.facebook} target="_blank" rel="noopener noreferrer" className="inline-block py-2.5 underline underline-offset-4">
                   Facebook
                 </a>
               )}
               {companyInfo.social.instagram && (
-                <a href={companyInfo.social.instagram} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                <a href={companyInfo.social.instagram} target="_blank" rel="noopener noreferrer" className="inline-block py-2.5 underline underline-offset-4">
                   Instagram
                 </a>
               )}
@@ -53,11 +53,11 @@ export function Footer() {
           {footerGroups.map((g) => (
             <nav key={g.name} aria-label={g.name}>
               <p className={cn(s.mono, 'text-[12px] text-[var(--teal-light)]')}>{g.name}</p>
-              <ul className="mt-4 space-y-2 text-[14px] text-white/80">
+              <ul className="mt-3 text-[14px] text-white/80">
                 {g.children!.map((c) =>
                   c.href ? (
                     <li key={c.name}>
-                      <Link href={c.href} className="underline-offset-4 hover:text-white hover:underline">
+                      <Link href={c.href} className="inline-block py-1.5 underline-offset-4 hover:text-white hover:underline">
                         {c.name}
                       </Link>
                     </li>
@@ -67,11 +67,11 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <p className="mt-14 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-white/55">
-          <span>Copyright {new Date().getFullYear()} {companyInfo.name}</span>
-          <Link href="/privacy-policy" className="hover:text-white">Privacy policy</Link>
-          <Link href="/terms" className="hover:text-white">Terms</Link>
-          <Link href="/accessibility-statement" className="hover:text-white">Accessibility</Link>
+        <p className="mt-10 flex flex-wrap gap-x-6 text-[13px] text-white/55">
+          <span className="py-2">Copyright {new Date().getFullYear()} {companyInfo.name}</span>
+          <Link href="/privacy-policy" className="inline-block py-2 hover:text-white">Privacy policy</Link>
+          <Link href="/terms" className="inline-block py-2 hover:text-white">Terms</Link>
+          <Link href="/accessibility-statement" className="inline-block py-2 hover:text-white">Accessibility</Link>
         </p>
       </div>
     </footer>
