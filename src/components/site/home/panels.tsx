@@ -103,7 +103,7 @@ function Offices() {
           <p className="opacity-80">
             {l.city}, {l.state} {l.zip}
           </p>
-          <a href={`tel:${l.phone}`} className={cn(s.mono, 'mt-2 inline-block text-[12px] underline underline-offset-4')}>
+          <a href={`tel:${l.phone}`} className={cn(s.mono, '-mb-2 inline-block py-2 text-[12px] underline underline-offset-4')}>
             {formatPhoneNumber(l.phone)}
           </a>
         </li>

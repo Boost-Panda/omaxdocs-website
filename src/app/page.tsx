@@ -32,7 +32,7 @@ export default function Home() {
                 <Link href={companyInfo.mainCTA.href} className={btnPrimary}>
                   {companyInfo.mainCTA.name}
                 </Link>
-                <a href={`tel:${locations[0].phone}`} className={cn(s.mono, 'text-[13px] underline underline-offset-4')}>
+                <a href={`tel:${locations[0].phone}`} className={cn(s.mono, 'inline-block py-2.5 text-[13px] underline underline-offset-4')}>
                   Call {locations[0].city} {formatPhoneNumber(locations[0].phone)}
                 </a>
               </div>

@@ -39,7 +39,7 @@ const ReferralForms = () => {
               >
                 <div>
                   <h3 className="text-[22px] font-semibold">{l.name}</h3>
-                  <a href={`tel:${l.phone}`} className="mt-1 inline-block text-[15px] underline underline-offset-4">
+                  <a href={`tel:${l.phone}`} className="-my-1 inline-block py-2 text-[15px] underline underline-offset-4">
                     {formatPhoneNumber(l.phone)}
                   </a>
                 </div>

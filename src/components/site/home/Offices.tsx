@@ -57,23 +57,23 @@ export function OfficeList({ className }: { className?: string }) {
             <br />
             {l.city}, {l.state} {l.zip}
           </address>
-          <p className="mt-4 flex flex-col gap-1 text-[15px]">
-            <a href={`tel:${l.phone}`} className="font-semibold underline-offset-4 hover:underline">
+          <p className="mt-2 flex flex-col text-[15px]">
+            <a href={`tel:${l.phone}`} className="py-2 font-semibold underline-offset-4 hover:underline">
               {formatPhoneNumber(l.phone)}
             </a>
-            <a href={`mailto:${l.email}`} className="break-all text-white/80 underline-offset-4 hover:underline">
+            <a href={`mailto:${l.email}`} className="py-2 break-all text-white/80 underline-offset-4 hover:underline">
               {l.email}
             </a>
           </p>
           {l.hours && <Hours hours={l.hours} today={today} />}
-          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold text-[var(--teal-light)]">
+          <p className="mt-4 flex flex-wrap gap-x-5 text-[14px] font-semibold text-[var(--teal-light)]">
             {l.mapLink && (
-              <a href={l.mapLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              <a href={l.mapLink} target="_blank" rel="noopener noreferrer" className="inline-block py-2.5 underline underline-offset-4">
                 Directions
               </a>
             )}
             {l.registrationForm && (
-              <a href={l.registrationForm} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              <a href={l.registrationForm} target="_blank" rel="noopener noreferrer" className="inline-block py-2.5 underline underline-offset-4">
                 Register as a patient
               </a>
             )}
